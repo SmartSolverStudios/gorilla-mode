@@ -117,7 +117,18 @@ export async function GET(request: NextRequest) {
     });
 
     await page.emulateMedia({ media: "print" });
-    await page.waitForTimeout(400);
+
+    // Wait until auto-fit scaling has settled on workout pages
+    await page.waitForFunction(() => {
+      const fitted = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-fit-scale]"),
+      );
+      return (
+        fitted.length >= 5 &&
+        fitted.every((el) => Number(el.dataset.fitScale) > 0)
+      );
+    });
+    await page.waitForTimeout(500);
 
     const pdf = await page.pdf({
       width: "210mm",

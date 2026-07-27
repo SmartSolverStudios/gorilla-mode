@@ -106,7 +106,22 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 12mm 12mm 10mm;
+  padding: 11mm 11mm 9mm;
+}
+
+.page-fit-frame {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-fit-content {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .glass-card {

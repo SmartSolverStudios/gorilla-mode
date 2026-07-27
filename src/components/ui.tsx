@@ -94,14 +94,14 @@ export function SectionHeader({
   badge?: string;
 }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-2.5">
+    <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2">
         {icon ? (
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-orange/25 bg-orange-soft text-orange shadow-[0_0_18px_rgba(255,122,0,0.2)]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-xl border border-orange/25 bg-orange-soft text-orange shadow-[0_0_18px_rgba(255,122,0,0.2)]">
             {icon}
           </span>
         ) : null}
-        <h2 className="text-[13px] font-extrabold uppercase tracking-[0.22em] text-orange">
+        <h2 className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-orange">
           {title}
         </h2>
       </div>
@@ -127,14 +127,14 @@ export function FlowArrow() {
 
 export function NotesBlock() {
   return (
-    <div className="glass-card mt-auto border-dashed border-orange/20 bg-bg-notes/80 p-3.5">
-      <div className="mb-2 flex items-center gap-2">
+    <div className="glass-card mt-auto border-dashed border-orange/20 bg-bg-notes/80 p-2.5">
+      <div className="mb-1.5 flex items-center gap-2">
         <Pencil className="h-3.5 w-3.5 text-orange" strokeWidth={2} />
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange">
           Coach Notes
         </span>
       </div>
-      <div className="space-y-3 pt-1">
+      <div className="space-y-2.5 pt-0.5">
         <div className="h-px w-full border-b border-dashed border-white/10" />
         <div className="h-px w-full border-b border-dashed border-white/10" />
         <div className="h-px w-[70%] border-b border-dashed border-white/10" />
@@ -151,16 +151,16 @@ export function PageChrome({
   pageNumber: string;
 }) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-4">
+    <div className="mb-2.5 flex items-start justify-between gap-4">
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-text-muted">
           {brand}
         </p>
-        <div className="mt-1.5 h-px w-16 bg-gradient-to-r from-orange to-transparent" />
+        <div className="mt-1 h-px w-16 bg-gradient-to-r from-orange to-transparent" />
       </div>
       <div className="relative">
         <span className="absolute inset-0 rounded-full bg-orange/25 blur-xl" />
-        <span className="relative text-[42px] font-extrabold leading-none tracking-tight text-orange">
+        <span className="relative text-[36px] font-extrabold leading-none tracking-tight text-orange">
           {pageNumber}
         </span>
       </div>
@@ -170,8 +170,8 @@ export function PageChrome({
 
 export function PageFooter() {
   return (
-    <div className="mt-auto pt-4">
-      <div className="mb-2 h-px w-full bg-gradient-to-r from-transparent via-orange/70 to-transparent" />
+    <div className="mt-auto pt-2.5">
+      <div className="mb-1.5 h-px w-full bg-gradient-to-r from-transparent via-orange/70 to-transparent" />
       <div className="flex items-center justify-between gap-3">
         <p className="text-[9px] font-semibold uppercase tracking-[0.28em] text-text-muted">
           Discipline · Strength · Conditioning
