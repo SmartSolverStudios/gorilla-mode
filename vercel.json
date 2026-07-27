@@ -1,0 +1,9 @@
+{
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/pdf/route.ts": {
+      "maxDuration": 60,
+      "memory": 3009
+    }
+  }
+}
