@@ -7,12 +7,43 @@ import { DownloadPdfButton } from "@/components/DownloadPdfButton";
 import { WorkoutPage } from "@/components/WorkoutPage";
 import { workoutDays } from "@/data/workouts";
 
+function DayNav({ pdfMode }: { pdfMode: boolean }) {
+  if (pdfMode) return null;
+
+  return (
+    <nav className="no-print sticky top-[68px] z-40 w-full border-b border-white/5 bg-[#0b0b0b]/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1080px] gap-2 overflow-x-auto px-4 py-3">
+        <a
+          href="#top"
+          className="shrink-0 rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted transition hover:border-orange/40 hover:text-orange"
+        >
+          Cover
+        </a>
+        {workoutDays.map((day) => (
+          <a
+            key={day.id}
+            href={`#${day.id}`}
+            className="shrink-0 rounded-full border border-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted transition hover:border-orange/40 hover:text-orange"
+          >
+            {day.title}
+            {day.titleAccent ? ` ${day.titleAccent.split("·")[0].trim()}` : ""}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 function GuideInner() {
   const params = useSearchParams();
   const pdfMode = params.get("pdf") === "1";
 
   return (
-    <div className="guide-shell" data-pdf-mode={pdfMode ? "true" : "false"}>
+    <div
+      id="top"
+      className="guide-shell"
+      data-pdf-mode={pdfMode ? "true" : "false"}
+    >
       <header className="guide-toolbar no-print">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-orange">
@@ -24,6 +55,8 @@ function GuideInner() {
         </div>
         <DownloadPdfButton />
       </header>
+
+      <DayNav pdfMode={pdfMode} />
 
       <main className="guide-pages">
         <CoverPage reduceMotion={pdfMode} />
@@ -44,7 +77,7 @@ export function Guide() {
   return (
     <Suspense
       fallback={
-        <div className="guide-shell min-h-screen flex items-center justify-center text-text-muted">
+        <div className="guide-shell flex min-h-screen items-center justify-center text-text-muted">
           Laden…
         </div>
       }

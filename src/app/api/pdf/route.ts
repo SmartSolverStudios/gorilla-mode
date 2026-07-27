@@ -14,7 +14,6 @@ function resolveBaseUrl(request: NextRequest) {
 }
 
 const PRINT_CSS = `
-  @page { size: A4; margin: 0; }
   html, body {
     margin: 0 !important;
     padding: 0 !important;
@@ -25,28 +24,21 @@ const PRINT_CSS = `
   .guide-toolbar, .no-print { display: none !important; }
   .guide-shell { min-height: 0 !important; background: #0B0B0B !important; }
   .guide-pages {
-    display: block !important;
-    gap: 0 !important;
-    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 28px !important;
+    padding: 28px !important;
     margin: 0 !important;
   }
-  .a4-page {
-    width: 210mm !important;
-    height: 297mm !important;
-    max-width: none !important;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    overflow: hidden !important;
-    break-after: page !important;
-    page-break-after: always !important;
+  .session-panel {
+    width: 980px !important;
+    max-width: 980px !important;
+    height: auto !important;
+    overflow: visible !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-  }
-  .a4-page:last-child {
-    break-after: auto !important;
-    page-break-after: auto !important;
+    box-shadow: none !important;
   }
 `;
 
@@ -59,7 +51,6 @@ async function getExecutablePath() {
     return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
   }
 
-  // Prefer a locally installed Chrome/Edge for development.
   const candidates = [
     "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
@@ -97,7 +88,7 @@ export async function GET(request: NextRequest) {
     });
 
     const page = await browser.newPage({
-      viewport: { width: 1200, height: 1697 },
+      viewport: { width: 1100, height: 1600 },
       deviceScaleFactor: 2,
     });
 
@@ -110,33 +101,17 @@ export async function GET(request: NextRequest) {
 
     await page.evaluate(() => {
       document.body.setAttribute("data-pdf", "true");
-      document.querySelectorAll(".a4-page").forEach((el) => {
-        (el as HTMLElement).style.height = "297mm";
-        (el as HTMLElement).style.overflow = "hidden";
-      });
     });
 
     await page.emulateMedia({ media: "print" });
-
-    // Wait until auto-fit scaling has settled on workout pages
-    await page.waitForFunction(() => {
-      const fitted = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-fit-scale]"),
-      );
-      return (
-        fitted.length >= 5 &&
-        fitted.every((el) => Number(el.dataset.fitScale) > 0)
-      );
-    });
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(600);
 
     const pdf = await page.pdf({
-      width: "210mm",
-      height: "297mm",
+      format: "A4",
       printBackground: true,
-      preferCSSPageSize: true,
-      margin: { top: "0", right: "0", bottom: "0", left: "0" },
-      scale: 1,
+      preferCSSPageSize: false,
+      margin: { top: "10mm", right: "8mm", bottom: "10mm", left: "8mm" },
+      scale: 0.72,
     });
 
     await browser.close();
